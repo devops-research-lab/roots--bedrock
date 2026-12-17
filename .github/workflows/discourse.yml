@@ -1,9 +1,4 @@
 name: Post release topic on Discourse
-
-on:
-  release:
-    types: [published]
-
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -14,5 +9,6 @@ jobs:
         discourse-base-url: ${{ secrets.DISCOURSE_BASE_URL }}
         discourse-author-username: system
         discourse-category: 7
-        discourse-tags:
-          releases
+        discourse-tags: releases
+'on':
+  workflow_dispatch: null
